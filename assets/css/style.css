@@ -1,0 +1,1230 @@
+@charset "UTF-8";
+
+
+/* ======================
+common
+=======================*/
+:root {
+/* Primary brand colors */
+  --primary-green: #50a854;      
+  --primary-orange: #E34806;      
+  --primary-brown: #473431;       
+
+  /* Background & surface */
+  --background-base: #FFFAEC;     
+  --background-light: #F8F4E3;    
+
+
+  /* Neutral colors */
+  --neutral-white: #FFFFFF;
+  --neutral-lightgray: #F0F0F0;
+  --neutral-gray: #444444;
+
+  /* Others */
+  --mint: #A3D9A5;                
+  --button-hover-green: #3a7f3b;
+  --contentPading: 5.3%;
+  --contentPadingPc: 5.6%;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: 'Noto Sans JP',
+                  'Shippori Mincho',
+                  Arial,
+                  serif;
+    font-style: normal;
+    color: var(--primary-brown);
+    line-height: 1.5;
+    font-weight: 450;
+}
+
+img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+}
+
+.section {
+   padding: 40px 16px;
+}
+
+.topBtn {
+  display: inline-block;
+  padding: 18px;
+  border-radius: 50%;
+  background-color: green;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 4px 2px rgba(29,101,101,0.2);
+  position: fixed;
+  bottom: 1.4%;
+  right: 1.4%;
+}
+
+.section h2 img {
+  width: 130%;          /* 필요시 조절 (ex. 50~80%) */
+  height: auto;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: block;
+   transform: translateX(30%);
+} 
+
+
+
+/* ====================
+Header
+======================= */
+
+.header {
+      box-sizing: border-box;
+    width: 100%;
+    height: 100px;
+    display: inline-flex;
+    padding: 13px 19px 7px 23px;
+    align-items: center;
+    justify-content: space-between;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--background-base);
+}
+
+.header__topic,
+.header__topic img,
+.header__topic img a {
+  display: inline-block;
+  width: 180px;
+}
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-image: url(../images/nav_back.png);
+  z-index: 100;
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+}
+
+.nav__logo {
+  width: 200x;
+  height: auto;
+  margin-left: 10px;
+}
+
+
+.nav.active {
+    transform: translateX(0);
+}
+.nav__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.nav__list {
+  list-style: none;
+  padding: 0;
+  margin-top: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav__item {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 2;
+    margin-top: 45px;
+}
+
+.nav__item a {
+    text-decoration: none;
+    line-height: 50px;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.header__btn,
+.nav__btn  {
+  width: 32px;
+  height: 32px;
+}
+
+.nav__btn {
+    position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  z-index: 200;
+}
+
+.nav__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+
+/* header pc */
+
+@media screen and (min-width: 769px) {
+    .header {
+      display: flex;
+      justify-content: space-between;
+        align-items: center;
+       padding: 36px 80px;
+       background-color: #fff9f4;
+    }
+
+   .header__topic {
+        flex-shrink: 0;
+    }   
+
+  .header__topic img {
+  width: 160px;
+  height: auto;
+}
+
+
+    .nav {
+    position: static;
+    transform: none;
+    background: none;
+    height: auto;
+    width: auto;
+    display: flex;
+    align-items: center;
+    }
+
+    .nav__list {
+    flex-direction: row;
+    gap: 40px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    }
+
+     .nav__item {
+    margin-top: 0;
+  }
+
+  .nav__logo {
+    width: 180px;
+    height: auto;
+  }
+    
+    .nav__item a {
+        display: block;
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: normal;
+        font-weight: 600;
+    }
+
+    .nav__header,
+    .header__btn {
+        display: none;
+    }
+
+}
+
+
+/* ====================
+article__header
+======================= */
+
+.mainImg .mainImg__pc {
+    display: none;
+}
+
+.mainImg .mainImg__sp {
+    flex-shrink: 0;
+    align-items: flex-start;
+    width: 100%;
+}
+
+
+/* article__header pc */
+
+@media screen and (min-width:769px) {
+  
+
+    .mainImg .mainImg__pc {
+        display: block;
+        width: 100%;
+    }
+
+    .mainImg .mainImg__sp {
+        display: none;
+    }
+}
+
+/* ====================
+explanation
+======================= */
+
+
+.explanation_sp  {
+    display: block;
+}
+
+.explanation_pc {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .explanation {
+    margin-bottom: -20px;  /* 필요시 -2 ~ -8px 정도 조정 */
+  }
+
+  
+}
+
+
+@media screen and (min-width:769px) {
+     .explanation_sp  {
+       display: none;
+    }
+      .explanation_pc {
+    display: block;
+  }
+
+}
+
+
+
+/* ====================
+reason
+======================= */
+
+.section--reason {
+    padding: 0 11% 10px;
+    gap: 20px;
+    text-align: center;
+    background-color:#FCF5DA;
+    background-image: url(../images/reason_background.png);
+    background-repeat: repeat;   
+    background-size: contain; 
+}
+   .service {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 2;
+  text-align: center;
+    }
+
+.reason__topic {
+   position: relative;
+   margin-top: 20px;
+   margin-bottom: 20px;
+}
+
+
+
+.reason__img {
+  max-width: 450px;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+
+.reason__topic__highlight {
+    color: #E34806;
+}
+
+.reason__item {
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 20px;
+}
+
+.reason__name {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 2;
+    color: 	#473431;
+}
+
+.reason__name__highlight {
+    color: #E34806;
+}
+
+.reason__txt {
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 36px;
+    text-align: center;
+    color: 	#473431;
+  letter-spacing: 0.03em;
+}
+
+.reason-divider {
+  border: none;
+  height: 1px;
+  background-color: #d6cdb8; /* 배경색 #FBF5DD와 어울리는 톤다운 베이지 */
+  margin: 40px auto;
+  width: 80%;
+  opacity: 0.8;
+}
+
+
+.trial__btn {
+   display: inline-block;
+  max-width: 280px;
+  width: 100%;
+  transition: all 0.3s ease;
+  margin-top: 30px;
+  margin-bottom: 50px;
+  align-items: center; 
+  justify-content: center;
+}
+
+.trial__btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trial__btn:hover {
+  transform: scale(1.04);
+}
+.trial__btn:active {
+  transform: scale(0.95);
+}
+
+
+/* reason pc */
+@media screen and (min-width: 769px) {
+
+    .reason__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 22px;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+    .reason {
+        max-width: 1130px;
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+         flex-direction: column;
+    }
+
+    .section h2 img {
+    width: 83%;
+    transform: translateX(27%);
+  }
+
+    .section--reason {
+  display: flex;
+  justify-content: center;       
+  align-items: center;            
+  height: 100%;                    
+  text-align: center;             
+  flex-direction: column;         
+}
+
+  .reason__img {
+    max-width: 560px;
+    flex: 1;
+    border-radius: 12px;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .reason__img--large {
+    max-width: 710px; 
+  }
+
+  .reason__image {
+  position: relative;
+  border-radius: 16px;
+  
+}
+    
+
+    .reason__topic {
+        font-size: 4.8rem;
+        font-weight: 700;
+        line-height: normal;
+        padding-bottom: 20px;
+    }
+
+    .reason__topic img {
+      width: 320px;     /* 원하는 픽셀값 */
+    max-width: 90%;   /* 작은 화면에서는 비율 유동 */
+    margin: 0 auto;
+    display: block;
+}
+
+    .reason__item.even {
+        flex-direction: row-reverse;
+    }
+     .reason__name {
+        font-size: 2.5rem;
+        line-height: 4;
+    }
+
+    .reason1,
+    .reason2,
+    .reason3 {
+       font-size: 3.6rem;
+        font-weight: 400;
+    }
+
+    .reason__txt {
+        font-size: 1.9rem;
+        font-weight: 500;
+        text-align: left;
+    }
+
+    .service {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 2;
+  text-align: center;
+    }
+
+ .trial__btn {
+    position: relative;
+    max-width: 380px;
+    width: 40%;
+    gap: 10px;
+    flex-direction: column;  
+    margin-left: 210px;
+}
+
+.trial__btn img {
+  width: 100%;
+}
+  }
+
+
+/* ====================
+trial
+======================= */
+
+.section--trial {
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 0;
+  margin-top: 0;
+  background-color: #F9FFE6;
+  background-image: url(../images/trial_background.png);
+  background-repeat: repeat;   
+  background-size: contain; 
+}
+
+.trial__topic {
+  position: relative;
+}
+
+.section h2 img {
+  width: 65%;
+  height: auto;
+  margin: 0;
+  margin-top: 55px;
+} 
+
+
+
+.section--trial .trial__topic-bottom {
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.trial__topic__highlight {
+    color: #E34806;
+}
+
+.trial__set {
+     margin-bottom: 80px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.trial__img__pc {
+    display: none;
+}
+
+
+.trial__img__sp {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.trial__img__pc img,
+.trial__img__sp img {
+  width: 100%;
+  max-width: 500px; 
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto 12px;
+  margin-top: 20px;
+}
+
+.limited-time {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 2;
+}
+
+.trial__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* 가로 중앙 정렬 */
+  justify-content: center;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.trial__set-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 2;
+     flex-direction: column;
+    align-items: center;
+}
+
+.trial__set-price {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 2;
+}
+
+.trial__set-price__highlight {
+    color: #E34806;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 2;
+}
+
+.trial__set-producer {
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 2;
+}
+
+.trial__btn02 {
+  max-width: 320px; /* 기존보다 크게: 240px → 320px 등 */
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+  margin-bottom: 60px;
+}
+
+.button:hover,
+.orderBtn:hover,
+.btn-secondary:hover {
+  background-color: #3a7f3b;
+  transform: scale(1.05);
+}
+
+.trial__set {
+  background-color:  #f3fff7; 
+  border: 1px solid #a3d9a5;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+  .trial__img__pc {
+  display: none;
+}
+
+.trial__button {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  gap: 12px;
+  margin: 40px 0;
+}
+
+.service {
+  text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+  .reason__topic img,
+  .trial__topic img {
+    width: 320px;     /* 고정 크기 (원하는 값으로 수정) */
+    max-width: 90%;   /* 작은 화면에서 자동 축소 */
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* trial pc*/
+
+@media screen and (min-width: 769px) {
+
+     .section--trial {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+         padding-top: 0;
+    }
+
+       .trial {
+        max-width: 1300px;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+
+    .limited-time {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 2;
+    text-align: center;
+  }
+
+     .trial__topic {
+       position: relative;
+       margin-bottom: 80px;
+       margin-top: 0; /* 이 줄 추가 또는 margin 제거 */
+       padding-top: 0; /* 이 줄도 필요시 추가 */
+    }
+
+.trial__topic img {
+  display: block;   
+  width: 50%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+    .section--trial .trial__topic-bottom {
+        font-size: 4.8rem;
+        font-weight: 700;
+        line-height: normal;
+        padding-bottom: 10px;
+    }
+
+  .trial__img__sp,
+.trial__img__pc,
+.review__img {
+  line-height: 0;
+}
+
+
+    .trial__img__pc {
+    display: block;
+  }
+  .trial__img__sp {
+    display: none;
+  }
+
+  .trial__set {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60px;
+  }
+
+  .trial__btn02 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+
+  .trial__set-title {
+        font-size: 2rem;
+    }
+
+    .trial__set-price {
+        font-size: 1.6rem;
+        font-weight: 400;
+    }
+
+    .trial__set-price__highlight {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .trial__set-producer {
+        font-size: 1.6rem;
+        font-weight: 400;
+    }
+
+    .section--trial .limited-time {
+        padding-top: 10px;
+    }
+
+     .trial__btn02 {
+    position: relative;
+    max-width: 380px;
+    gap: 10px;
+    flex-direction: column;  
+    margin-left: 0;  
+    transition: all 0.3s ease;
+}
+
+
+.trial__btn02 img {
+width: 80%;
+}
+
+.trial__btn02:hover {
+  transform: scale(1.04);
+}
+.trial__btn:active {
+  transform: scale(0.95);
+}
+
+  }
+
+
+/* ====================
+review
+======================= */
+
+.section--review {
+    padding: 50px 30px;
+    background-color: #E8E1D7;
+     padding-left: 0;
+    padding-right: 0;
+    background-image: url(../images/review_background.png);
+    background-repeat: repeat;   
+    background-size: contain; 
+}
+
+
+.review__topic {
+ position: relative;
+ margin-bottom: 100px;
+}
+
+.section--review .review__topic-bottom {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 24px;
+     text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.review__highlight {
+    color: #E34806;
+}
+
+.review__img {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.review__item {
+  background-color: #ffffff;
+  border: 1px solid #e0dcd5;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 50px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.review__name {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.review__name__highlight {
+    color: #E34806;
+}
+
+.review__name__name {
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.review__img img {
+  max-width: 150px; 
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.review__txt {
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 2;
+    margin: 10px 0 20px 0;
+    text-align: left;
+}
+
+/* review pc */
+
+@media screen and (min-width: 769px) {
+    .section--review {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #fff9f4;
+        padding: 60px 20px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+.section--review,
+.section--question {
+  --background-base: #f4fff3;   
+}
+
+    .review {
+        max-width: 1140px;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        gap: 40px;
+        
+    }
+
+  
+
+    .section--review .review__topic-bottom {
+        font-size: 4.8rem;
+        font-weight: 700;
+        line-height: normal;
+        padding-bottom: 30px;
+    }
+
+    .review__item {
+        width: 40%;
+          display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 0;
+    }
+
+    .review__img img {
+  max-width: 140px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+    .review__name {
+        padding-top: 5px;
+        font-size: 2.4rem;
+        text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .review__name__name {
+        font-size: 1.6rem;
+    }
+
+    .review__txt {
+        font-size: 1.8rem;
+        color: #555;
+        text-align: left;
+        max-width: 600px;
+    }
+
+}
+
+/* ====================
+question
+======================= */
+
+.section--question {
+  
+  text-align: center;
+  background-image: url('../images/background.png');
+  background-size: cover;  
+  background-repeat: no-repeat; 
+}
+
+.question__topic {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 70px;
+}
+
+.question__item {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.question__list {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+
+.question__question {
+  background-color: #3f7c42;
+  color: #ffffff;
+  padding: 20px;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.faq__q-label {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.faq__answer {
+   padding: 20px;
+  background-color: #fff;
+}
+
+.faq__a-label {
+ font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.faq__highlight {
+   color: #E34806;
+}
+
+.faq__a-label__txt {
+  font-size: 1.6rem;
+  line-height: 1.8;
+  color: #444;
+}
+
+.question__button .faq__button {
+  background-color: #1a8120;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  padding: 12px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.question__button .faq__button:hover {
+  background-color: #25b427;
+}
+
+
+/* question pc */
+@media screen and (min-width: 769px) {
+
+  .section--question {
+  
+  text-align: center;
+  background-image: url('../images/background.png');
+  background-size: cover;  
+  background-repeat: no-repeat; 
+}
+    .question__topic {
+        font-size: 4.8rem;
+        font-weight: 700;
+        line-height: normal;
+        padding: 40px 0 10px 0;
+    }
+
+    .question {
+        display: flex;
+    }
+
+    .question__item {
+        max-width: 1140px;
+        margin: 30px auto;
+    }
+
+    .question__question {
+        padding: 10px 20px;
+    }
+
+    .faq__q-label {
+        font-size: 2.4rem;
+    }
+
+    .faq__answer {
+        margin-top: 10px;
+        text-align: left;
+    }
+
+    .faq__a-label {
+        font-size: 2.4rem;
+        padding-left: 22px;
+    }
+
+    .faq__a-label__txt {
+        font-size: 1.8rem;
+        font-weight: 500;
+        line-height: 2;
+        padding: 5px 0px 40px 0px;
+    }
+
+  .question__button {
+    margin-top: 80px;
+     font-size: 1.6rem;
+  }
+
+  
+}
+
+/* ====================
+footer
+======================= */
+
+.footer {
+  background-color: var(--primary-brown);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 1.2rem;
+}
+
+/* footer pc */
+@media screen and (min-width: 769px) {
+    .footer {
+        height: 116px;
+        justify-content: center;
+        align-items: center;
+    }
+  }
+
+.footer {
+  background: #cecece;
+  color: black;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+}
+.footer__logo {
+    align-items: center; 
+}
+
+.footer__img {
+    width: 180px;
+}
+
+@media screen and (max-width: 768px) {
+  .section h2 img {
+    width: 110%;
+    max-width: none;
+    transform: translateX(-6%);
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+
+/* === MOBILE OVERRIDE: topic 이미지 축소 & 가운데 정렬 === */
+@media screen and (max-width: 768px) {
+ 
+
+  /* trial topic */
+  #trial h2.trial__topic img.trialTopic {
+    width: auto !important;
+    max-width: 80% !important;  /* 필요하면 70%/90%로 바꿔보세요 */
+    transform: none !important;
+    margin: 0 auto !important;
+    display: block;
+  }
+
+
+    #review h2.review__topic img.reviewTopic {
+    width: auto !important;        /* 전역 width:100% 무력화 */
+    max-width: 80% !important;     /* 원하는 크기 (예: 70~90%) */
+    transform: none !important;    /* 전역 translateX 제거 */
+    margin: 0 auto !important;     /* 가운데 정렬 */
+    display: block;
+  }
+}
+
+/* 모바일에서 review__item 여백주기 */
+@media screen and (max-width: 768px) {
+  .review__list {
+    padding: 0 5%;       /* 좌우 여백 확보 */
+  }
+  .review__item {
+    width: 90% !important;   /* 100% → 90% 정도로 줄임 */
+    margin: 0 auto 20px;     /* 가운데 정렬 + 아래 여백 */
+    box-sizing: border-box;  /* padding 포함 계산 */
+  }
+}
+
+/* === MOBILE: trial 섹션 여백 & 이미지 축소 오버라이드 === */
+@media (max-width: 768px) {
+  /* 섹션 전체 좌우 여백(공간) 확보 */
+  .section--trial .trial { 
+    padding-left: 5%;
+    padding-right: 5%;
+    box-sizing: border-box;
+  }
+
+  /* 모바일에서는 PC용 이미지는 숨김(혹시 보이면) */
+  .trial__img__pc { display: none !important; }
+
+  /* 핵심: 전역 img{width:100%}를 무력화하고 적당히 줄이기 */
+  .trial__img__sp img {
+    width: auto !important;        /* 전역 width:100% 덮어쓰기 */
+    max-width: 95% !important;     /* 화면의 85% 정도로 (원하면 80~90% 조정) */
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto 16px !important;/* 가운데 정렬 + 아래 간격 */
+  }
+
+  /* 세트 카드 자체도 화면을 너무 꽉 채우지 않게 */
+  .trial__set {
+    width: 100% !important;         /* 카드 폭 축소 */
+    margin: 0 auto 20px !important;/* 중앙 정렬 + 하단 간격 */
+    box-sizing: border-box;
+  }
+}
+
+
+
